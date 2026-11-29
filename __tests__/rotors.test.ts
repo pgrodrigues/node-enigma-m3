@@ -211,7 +211,9 @@ describe("Rotors", () => {
       const logger = new Logger(false);
       const rotors = new Rotors(logger);
 
-      expect(() => rotors.scramble("A", true)).toThrow(new Error("Rotors not configured"));
+      expect(() => rotors.scramble("A", true)).toThrow(
+        new Error("Exactly 3 rotors must be configured")
+      );
     });
 
     test("Should perform the scrambling of a letter from right to left", () => {

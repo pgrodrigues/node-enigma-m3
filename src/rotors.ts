@@ -49,7 +49,7 @@ export class Rotors implements RotorsInterface {
 
   private _logger: LoggerInterface;
 
-  private _rotors: RotorInterface[] = [];
+  private _rotors: [RotorInterface, RotorInterface, RotorInterface] | [] = [];
 
   /**
    * Creates a new Rotors instance with the specified logger.
@@ -140,7 +140,7 @@ export class Rotors implements RotorsInterface {
       );
     });
 
-    this._rotors = [...rotors].reverse();
+    this._rotors = [...rotors].reverse() as [RotorInterface, RotorInterface, RotorInterface];
   }
 
   /**
@@ -152,15 +152,19 @@ export class Rotors implements RotorsInterface {
    * @throws {Error} If the rotors are not correctly configured.
    */
   scramble(letter: string, rightToLeft: boolean): string {
-    if (this._rotors.length === 0) {
-      const errorMessage = "Rotors not configured";
+    if (this._rotors.length !== 3) {
+      const errorMessage = "Exactly 3 rotors must be configured";
       this._logger.error(errorMessage);
       throw new Error(errorMessage);
     }
 
+    // Extract the rotors after validating their number
+    const [rightRotor, middleRotor, leftRotor] = this._rotors;
+
     let outputLetter = letter;
+
     this._logger.info(
-      `Current positions: [${this._rotors[2].position}] [${this._rotors[1].position}] [${this._rotors[0].position}]`
+      `Current positions: [${leftRotor.position}] [${middleRotor.position}] [${rightRotor.position}]`
     );
 
     if (rightToLeft) {
@@ -168,39 +172,38 @@ export class Rotors implements RotorsInterface {
       let midStepped = false;
 
       // Always rotate the rightmost rotor
-      this._rotors[0].step();
+      rightRotor.step();
 
       // Check for turnover of the rightmost rotor
-      if (this._rotors[0].turnover.includes(this._rotors[0].position)) {
-        this._logger.info(`[Rotor ${this._rotors[0].type}] turnover position`);
-        this._rotors[1].step();
+      if (rightRotor.turnover.includes(rightRotor.position)) {
+        this._logger.info(`[Rotor ${rightRotor.type}] turnover position`);
+        middleRotor.step();
         midStepped = true;
       }
 
       // Check for turnover of the middle rotor
-      if (this._rotors[1].turnover.includes(applyOffsetToLetter(this._rotors[1].position, 1))) {
-        if (this._rotors[1].stepCount % 26 === 0) {
-          this._logger.info(`[Rotor ${this._rotors[1].type}] turnover position`);
-          this._rotors[1].step();
-          this._rotors[2].step();
-        } else if (
+      if (middleRotor.turnover.includes(applyOffsetToLetter(middleRotor.position, 1))) {
+        if (middleRotor.stepCount % 26 === 0) {
+          this._logger.info(`[Rotor ${middleRotor.type}] turnover position`);
+          middleRotor.step();
+          leftRotor.step();
+        } else if (!midStepped) {
           // Check for double stepping of the middle rotor
-          !midStepped
-        ) {
-          this._rotors[2].step();
-          if (this._rotors[2].turnover.includes(this._rotors[2].position)) {
-            this._rotors[1].step();
+          leftRotor.step();
+
+          if (leftRotor.turnover.includes(leftRotor.position)) {
+            middleRotor.step();
           }
         }
       }
 
-      outputLetter = this._rotors[0].scramble(outputLetter, rightToLeft);
-      outputLetter = this._rotors[1].scramble(outputLetter, rightToLeft);
-      outputLetter = this._rotors[2].scramble(outputLetter, rightToLeft);
+      outputLetter = rightRotor.scramble(outputLetter, rightToLeft);
+      outputLetter = middleRotor.scramble(outputLetter, rightToLeft);
+      outputLetter = leftRotor.scramble(outputLetter, rightToLeft);
     } else {
-      outputLetter = this._rotors[2].scramble(outputLetter, rightToLeft);
-      outputLetter = this._rotors[1].scramble(outputLetter, rightToLeft);
-      outputLetter = this._rotors[0].scramble(outputLetter, rightToLeft);
+      outputLetter = leftRotor.scramble(outputLetter, rightToLeft);
+      outputLetter = middleRotor.scramble(outputLetter, rightToLeft);
+      outputLetter = rightRotor.scramble(outputLetter, rightToLeft);
     }
 
     return outputLetter;
