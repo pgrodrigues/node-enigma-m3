@@ -106,7 +106,7 @@ export class Reflector implements ReflectorInterface {
     );
 
     if (pair) {
-      outputLetter = pair.charAt(0) === letter ? pair.charAt(1) : pair.charAt(0);
+      outputLetter = pair.startsWith(letter) ? pair.charAt(1) : pair.charAt(0);
     }
 
     this._logger.info(`[Reflector ${this._reflector.type}] ${letter} => ${outputLetter}`);
