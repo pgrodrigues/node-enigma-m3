@@ -106,8 +106,7 @@ export class Reflector implements ReflectorInterface {
     );
 
     if (pair) {
-      const [first, second] = pair;
-      outputLetter = first === letter ? second : first;
+      outputLetter = pair.charAt(0) === letter ? pair.charAt(1) : pair.charAt(0);
     }
 
     this._logger.info(`[Reflector ${this._reflector.type}] ${letter} => ${outputLetter}`);

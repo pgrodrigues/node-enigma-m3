@@ -16,7 +16,7 @@ export interface PlugboardInterface {
 export class Plugboard implements PlugboardInterface {
   private _logger: LoggerInterface;
 
-  private _pairs: string[] = [];
+  private _pairs: [string, string][] = [];
 
   /**
    * Creates a new Plugboard instance with the specified logger.
@@ -59,7 +59,7 @@ export class Plugboard implements PlugboardInterface {
       }
     }
 
-    this._pairs = [...pairs];
+    this._pairs = [...pairs].map((p) => [p[0], p[1]] as [string, string]);
   }
 
   /**
