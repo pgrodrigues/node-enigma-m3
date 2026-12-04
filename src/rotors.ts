@@ -1,4 +1,4 @@
-import { applyOffsetToLetter, getLetterFromIndex } from "./utils";
+import { getLetterFromIndex } from "./utils";
 import { Rotor, type RotorInterface } from "./rotor";
 import type { LoggerInterface } from "./logger";
 
@@ -37,14 +37,14 @@ export interface RotorsInterface {
  */
 export class Rotors implements RotorsInterface {
   private readonly AVAILABLE_ROTORS: AvailableRotor[] = [
-    { ring: "EKMFLGDQVZNTOWYHXUSPAIBRCJ", turnover: ["R"], type: "I" },
-    { ring: "AJDKSIRUXBLHWTMCQGZNPYFVOE", turnover: ["F"], type: "II" },
-    { ring: "BDFHJLCPRTXVZNYEIWGAKMUSQO", turnover: ["W"], type: "III" },
-    { ring: "ESOVPZJAYQUIRHXLNFTGKDCMWB", turnover: ["K"], type: "IV" },
-    { ring: "VZBRGITYUPSDNHLXAWMJQOFECK", turnover: ["A"], type: "V" },
-    { ring: "JPGVOUMFYQBENHZRDKASXLICTW", turnover: ["A", "N"], type: "VI" },
-    { ring: "NZJHGRCXMYSWBOUFAIVLPEKQDT", turnover: ["A", "N"], type: "VII" },
-    { ring: "FKQHTLXOCBJSPDZRAMEWNIUYGV", turnover: ["A", "N"], type: "VIII" }
+    { ring: "EKMFLGDQVZNTOWYHXUSPAIBRCJ", turnover: ["Q"], type: "I" },
+    { ring: "AJDKSIRUXBLHWTMCQGZNPYFVOE", turnover: ["E"], type: "II" },
+    { ring: "BDFHJLCPRTXVZNYEIWGAKMUSQO", turnover: ["V"], type: "III" },
+    { ring: "ESOVPZJAYQUIRHXLNFTGKDCMWB", turnover: ["J"], type: "IV" },
+    { ring: "VZBRGITYUPSDNHLXAWMJQOFECK", turnover: ["Z"], type: "V" },
+    { ring: "JPGVOUMFYQBENHZRDKASXLICTW", turnover: ["Z", "M"], type: "VI" },
+    { ring: "NZJHGRCXMYSWBOUFAIVLPEKQDT", turnover: ["Z", "M"], type: "VII" },
+    { ring: "FKQHTLXOCBJSPDZRAMEWNIUYGV", turnover: ["Z", "M"], type: "VIII" }
   ];
 
   private _logger: LoggerInterface;
@@ -177,14 +177,9 @@ export class Rotors implements RotorsInterface {
       // - Otherwise, if the right rotor is at its notch, the middle rotor steps.
       // - The middle rotor never steps twice during the same key press.
       //
-      // The `turnover` value is the letter *after* the notch, so a rotor is at its notch
-      // when applying an offset of 1 to its current position yields a turnover letter.
-      const middleAtNotch = middleRotor.turnover.includes(
-        applyOffsetToLetter(middleRotor.position, 1)
-      );
-      const rightAtNotch = rightRotor.turnover.includes(
-        applyOffsetToLetter(rightRotor.position, 1)
-      );
+      // `turnover` lists the notch position(s) of the rotor.
+      const middleAtNotch = middleRotor.turnover.includes(middleRotor.position);
+      const rightAtNotch = rightRotor.turnover.includes(rightRotor.position);
 
       if (middleAtNotch) {
         this._logger.info(`[Rotor ${middleRotor.type}] turnover position`);
