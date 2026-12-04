@@ -1,3 +1,4 @@
+import { describe, expect, test } from "vitest";
 import { Enigma } from "../src/enigma";
 
 describe("Messages", () => {

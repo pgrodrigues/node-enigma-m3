@@ -1,21 +1,22 @@
+import { afterAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { Enigma } from "../src/enigma";
 import { Logger } from "../src/logger";
 import { Plugboard } from "../src/plugboard";
 import { Reflector } from "../src/reflector";
 import { Rotors } from "../src/rotors";
 
-jest.mock("../src/logger");
-jest.mock("../src/plugboard");
-jest.mock("../src/reflector");
-jest.mock("../src/rotors");
+vi.mock("../src/logger");
+vi.mock("../src/plugboard");
+vi.mock("../src/reflector");
+vi.mock("../src/rotors");
 
 describe("Enigma", () => {
   beforeEach(() => {
-    jest.resetAllMocks();
+    vi.resetAllMocks();
   });
 
   afterAll(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe("configure", () => {
@@ -30,13 +31,13 @@ describe("Enigma", () => {
     });
 
     test("Should configure the plugboard, reflector and rotors during configuration stage", () => {
-      const plugboardSpy = jest
+      const plugboardSpy = vi
         .spyOn(Plugboard.prototype, "configure")
         .mockImplementation(() => "Plugboard configure method");
-      const reflectorSpy = jest
+      const reflectorSpy = vi
         .spyOn(Reflector.prototype, "configure")
         .mockImplementation(() => "Reflector configure method");
-      const rotorsSpy = jest
+      const rotorsSpy = vi
         .spyOn(Rotors.prototype, "configure")
         .mockImplementation(() => "Rotors configure method");
       const enigma = new Enigma();

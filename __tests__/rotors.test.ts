@@ -1,15 +1,16 @@
+import { afterAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { Logger } from "../src/logger";
 import { Rotors } from "../src/rotors";
 
-jest.mock("../src/logger");
+vi.mock("../src/logger");
 
 describe("Rotors", () => {
   beforeEach(() => {
-    jest.resetAllMocks();
+    vi.resetAllMocks();
   });
 
   afterAll(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe("configure", () => {
@@ -17,7 +18,6 @@ describe("Rotors", () => {
       const logger = new Logger(false);
       const rotors = new Rotors(logger);
 
-      // @ts-expect-error Intentional usage of a different type
       expect(() => rotors.configure(undefined)).toThrow(new Error("Rotors settings are missing"));
     });
 

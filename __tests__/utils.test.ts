@@ -1,3 +1,4 @@
+import { describe, expect, test } from "vitest";
 import { applyOffsetToLetter, getLetterFromIndex, getLetterIndex } from "../src/utils";
 
 describe("Utils", () => {

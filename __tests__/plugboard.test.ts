@@ -1,15 +1,16 @@
+import { afterAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { Logger } from "../src/logger";
 import { Plugboard } from "../src/plugboard";
 
-jest.mock("../src/logger");
+vi.mock("../src/logger");
 
 describe("Plugboard", () => {
   beforeEach(() => {
-    jest.resetAllMocks();
+    vi.resetAllMocks();
   });
 
   afterAll(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe("configure", () => {
@@ -17,7 +18,6 @@ describe("Plugboard", () => {
       const logger = new Logger(false);
       const plugboard = new Plugboard(logger);
 
-      // @ts-expect-error Intentional usage of a different type
       expect(() => plugboard.configure(undefined)).toThrow(
         new Error("Plugboard settings are missing")
       );

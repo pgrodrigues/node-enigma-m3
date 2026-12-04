@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!!**/dist", "!!**/coverage", "!!**/docs"]
+    "includes": ["**", "!!**/dist", "!!**/coverage"]
   },
   // Formatter options equivalent to the previous prettier.config.mjs.
   "formatter": {
@@ -196,10 +196,7 @@
     },
     {
       "includes": ["__tests__/**/*.test.ts"],
-      // Equivalents of eslint-plugin-jest's recommended preset.
-      "javascript": {
-        "globals": ["jest"]
-      },
+      // Test-domain rules for Vitest.
       "linter": {
         "domains": {
           "test": "recommended"

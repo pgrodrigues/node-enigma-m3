@@ -18,9 +18,5 @@
     "types": ["node"],
     "verbatimModuleSyntax": true
   },
-  "include": ["src/**/*.ts"],
-  "typedocOptions": {
-    "entryPoints": ["src/**/*.ts"],
-    "out": "docs"
-  }
+  "include": ["src/**/*.ts"]
 }

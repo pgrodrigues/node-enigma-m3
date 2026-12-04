@@ -1,15 +1,16 @@
+import { afterAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { Logger } from "../src/logger";
 import { Rotor } from "../src/rotor";
 
-jest.mock("../src/logger");
+vi.mock("../src/logger");
 
 describe("Rotor", () => {
   beforeEach(() => {
-    jest.resetAllMocks();
+    vi.resetAllMocks();
   });
 
   afterAll(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe("constructor and getters", () => {

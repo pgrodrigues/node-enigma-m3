@@ -86,14 +86,6 @@ npm run build
 
 The build will be available in the `dist` folder.
 
-Generate the documentation:
-
-```sh
-npm run docs
-```
-
-The documentation will be available in the `docs` folder.
-
 Check linting and formatting (Biome):
 
 ```sh
@@ -108,10 +100,16 @@ npm run check:fix
 
 ## Testing
 
-The unit tests are available in the `__tests__` folder. In order to run the tests:
+The unit tests use Vitest and are available in the `__tests__` folder. In order to run the tests:
 
 ```sh
 npm test
+```
+
+Run them in watch mode while developing:
+
+```sh
+npm run test:watch
 ```
 
 Besides unit tests, original cyphered messages from that period [3] were also included in `__tests__/messages.test.ts`.

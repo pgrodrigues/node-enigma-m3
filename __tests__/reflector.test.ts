@@ -1,15 +1,16 @@
+import { afterAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { Logger } from "../src/logger";
 import { Reflector } from "../src/reflector";
 
-jest.mock("../src/logger");
+vi.mock("../src/logger");
 
 describe("Reflector", () => {
   beforeEach(() => {
-    jest.resetAllMocks();
+    vi.resetAllMocks();
   });
 
   afterAll(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe("configure", () => {
@@ -17,7 +18,6 @@ describe("Reflector", () => {
       const logger = new Logger(false);
       const reflector = new Reflector(logger);
 
-      // @ts-expect-error Intentional usage of a different type
       expect(() => reflector.configure(undefined)).toThrow(
         new Error("Reflector settings are missing")
       );
