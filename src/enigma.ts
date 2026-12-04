@@ -1,7 +1,7 @@
 import { Logger, type LoggerInterface } from "./logger";
 import { Plugboard, type PlugboardInterface } from "./plugboard";
 import { Reflector, type ReflectorInterface } from "./reflector";
-import { Rotors, type RotorSettingsInterface, type RotorsInterface } from "./rotors";
+import { type RotorSettingsInterface, Rotors, type RotorsInterface } from "./rotors";
 
 /**
  * Interface for Enigma machine settings, including plugboard, reflector and rotor configurations.

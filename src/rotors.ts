@@ -1,6 +1,6 @@
-import { getLetterFromIndex } from "./utils";
-import { Rotor, type RotorInterface } from "./rotor";
 import type { LoggerInterface } from "./logger";
+import { Rotor, type RotorInterface } from "./rotor";
+import { getLetterFromIndex } from "./utils";
 
 /**
  * Interface representing the default properties of a rotor for the Enigma machine.
@@ -83,9 +83,7 @@ export class Rotors implements RotorsInterface {
       rotorsSettings.length !== 3 ||
       !rotorsSettings.every(
         (s) =>
-          Object.prototype.hasOwnProperty.call(s, "offset") &&
-          Object.prototype.hasOwnProperty.call(s, "position") &&
-          Object.prototype.hasOwnProperty.call(s, "type")
+          Object.hasOwn(s, "offset") && Object.hasOwn(s, "position") && Object.hasOwn(s, "type")
       )
     ) {
       const errorMessage =

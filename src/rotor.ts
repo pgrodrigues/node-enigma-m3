@@ -1,5 +1,5 @@
-import { applyOffsetToLetter, getLetterFromIndex, getLetterIndex } from "./utils";
 import type { LoggerInterface } from "./logger";
+import { applyOffsetToLetter, getLetterFromIndex, getLetterIndex } from "./utils";
 
 /**
  * Interface for a rotor, representing its properties and methods.

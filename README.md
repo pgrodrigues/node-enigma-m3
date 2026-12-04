@@ -94,6 +94,18 @@ npm run docs
 
 The documentation will be available in the `docs` folder.
 
+Check linting and formatting (Biome):
+
+```sh
+npm run check
+```
+
+Apply safe lint, formatting and import-sorting fixes automatically:
+
+```sh
+npm run check:fix
+```
+
 ## Testing
 
 The unit tests are available in the `__tests__` folder. In order to run the tests:

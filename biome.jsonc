@@ -1,0 +1,225 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": ["**", "!!**/dist", "!!**/coverage", "!!**/docs"]
+  },
+  // Formatter options equivalent to the previous prettier.config.mjs.
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100,
+    "lineEnding": "lf",
+    "bracketSpacing": true
+  },
+  "javascript": {
+    "formatter": {
+      "arrowParentheses": "always",
+      "quoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "none"
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "linter": {
+    "enabled": true,
+    // Baseline: Biome recommended rules, plus stricter unused checks.
+    "rules": {
+      "preset": "recommended",
+      "complexity": {
+        "noAdjacentSpacesInRegex": "error",
+        "noExtraBooleanCast": "error",
+        "noUselessCatch": "error",
+        "noUselessEscapeInRegex": "error",
+        "useArrowFunction": "off"
+      },
+      "correctness": {
+        "noUnusedFunctionParameters": {
+          "level": "error",
+          "options": {
+            "ignoreRestSiblings": false
+          }
+        },
+        "noUnusedImports": "error",
+        "noUnusedLabels": "error",
+        "noUnusedPrivateClassMembers": "error",
+        "noUnusedVariables": {
+          "level": "error",
+          "options": {
+            "ignoreRestSiblings": false,
+            "ignoreUsingDeclarations": false
+          }
+        }
+      },
+      "nursery": {
+        "noOctal": "error",
+        "noUselessAssignment": "error"
+      },
+      "performance": {
+        "noDelete": "error"
+      },
+      "style": {
+        "useErrorCause": "error",
+        "useImportType": "error"
+      },
+      "suspicious": {
+        "noCatchAssign": "error",
+        "noConstantBinaryExpressions": "error",
+        "noEmptyBlockStatements": "error",
+        "noIrregularWhitespace": "error",
+        "noPrototypeBuiltins": "error",
+        "noUnassignedVariables": "error",
+        "noUnusedExpressions": "error",
+        "noUselessRegexBackrefs": "error",
+        "useAdjacentOverloadSignatures": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/**/*.ts"],
+      // Equivalents of typescript-eslint strictTypeChecked + stylisticTypeChecked.
+      // The `types` domain uses Biome's own inference engine, so it does not depend on tsc.
+      "linter": {
+        "domains": {
+          "types": "recommended"
+        },
+        "rules": {
+          "complexity": {
+            "noArguments": "error",
+            "noBannedTypes": "error",
+            "noStaticOnlyClass": "error",
+            "noUnnecessaryTemplateExpression": "error",
+            "noUselessConstructor": "error",
+            "noUselessThisAlias": "error",
+            "noUselessTypeConstraint": "error",
+            "useArrayFind": "error",
+            "useLiteralKeys": "error",
+            "useOptionalChain": "error"
+          },
+          "correctness": {
+            "noConstAssign": "off",
+            "noGlobalObjectCalls": "off",
+            "noInvalidBuiltinInstantiation": "off",
+            "noInvalidConstructorSuper": "off",
+            "noSetterReturn": "off",
+            "noUndeclaredVariables": "off",
+            "noUnreachable": "off",
+            "noUnreachableSuper": "off"
+          },
+          "nursery": {
+            "noArrayDelete": "error",
+            "noBaseToString": "error",
+            "noDuplicateTypeConstituents": "error",
+            "noDynamicDelete": "error",
+            "noFloatingPromises": "error",
+            "noImpliedEval": "error",
+            "noMeaninglessVoidOperator": "error",
+            "noMisusedPromises": "error",
+            "noMisusedSpread": "error",
+            "noRedundantTypeConstituents": "error",
+            "noTripleSlashReference": "error",
+            "noUnsafePlusOperands": "error",
+            "noUnsafeReturn": "error",
+            "noUnsafeUnaryMinus": "error",
+            "noUselessDefaultAssignment": "error",
+            "noUselessTypeAssertion": "error",
+            "noUselessTypeConversion": "error",
+            "useAwaitThenable": "error",
+            "useConsistentIndexedObjectStyle": "error",
+            "useExhaustiveSwitchCases": "error",
+            "useIncludes": "error",
+            "useNullishCoalescing": "error",
+            "usePromiseRejectErrors": "error",
+            "useRegexpExec": "error",
+            "useStringStartsEndsWith": "error"
+          },
+          "style": {
+            "noCommonJs": "error",
+            "noInferrableTypes": "error",
+            "noNamespace": "error",
+            "noNonNullAssertion": "error",
+            "useArrayLiterals": "error",
+            "useAsConstAssertion": "error",
+            "useConsistentArrayType": "error",
+            "useConsistentEnumValueType": "error",
+            "useConsistentTypeDefinitions": "error",
+            "useConst": "error",
+            "useForOf": "error",
+            "useLiteralEnumMembers": "error",
+            "useReduceTypeParameter": "error",
+            "useShorthandFunctionType": "error",
+            "useSpreadOverApply": "error",
+            "useThrowOnlyError": "error",
+            "useUnifiedTypeSignatures": "error"
+          },
+          "suspicious": {
+            "noClassAssign": "off",
+            "noConfusingVoidType": "error",
+            "noDuplicateClassMembers": "off",
+            "noDuplicateEnumValues": "error",
+            "noDuplicateObjectKeys": "off",
+            "noDuplicateParameters": "off",
+            "noExplicitAny": "error",
+            "noExtraNonNullAssertion": "error",
+            "noForIn": "error",
+            "noFunctionAssign": "off",
+            "noImportAssign": "off",
+            "noMisleadingInstantiator": "error",
+            "noNonNullAssertedOptionalChain": "error",
+            "noRedeclare": "off",
+            "noTsIgnore": "error",
+            "noUnnecessaryConditions": "error",
+            "noUnsafeDeclarationMerging": "error",
+            "noUnsafeNegation": "off",
+            "noVar": "error",
+            "noWith": "off",
+            "useArraySortCompare": "off",
+            "useAwait": "error",
+            "useGetterReturn": "off",
+            "useNamespaceKeyword": "error"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["__tests__/**/*.test.ts"],
+      // Equivalents of eslint-plugin-jest's recommended preset.
+      "javascript": {
+        "globals": ["jest"]
+      },
+      "linter": {
+        "domains": {
+          "test": "recommended"
+        },
+        "rules": {
+          "nursery": {
+            "noJasmineGlobals": "error",
+            "useValidTestTitle": "error"
+          },
+          "style": {
+            "noDoneCallback": "error"
+          },
+          "suspicious": {
+            "noConditionalExpect": "error",
+            "noMisplacedAssertion": "error",
+            "noSkippedTests": "warn",
+            "useExpect": "warn"
+          }
+        }
+      }
+    }
+  ]
+}
