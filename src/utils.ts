@@ -7,9 +7,7 @@
  */
 export function applyOffsetToLetter(letter: string, offset: number): string {
   let index = getLetterIndex(letter);
-  index += 26;
-  index += offset;
-  index %= 26;
+  index = (((index + offset) % 26) + 26) % 26;
 
   return getLetterFromIndex(index);
 }

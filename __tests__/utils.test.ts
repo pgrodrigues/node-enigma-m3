@@ -11,6 +11,11 @@ describe("Utils", () => {
       expect(applyOffsetToLetter("C", -2)).toBe("A");
       expect(applyOffsetToLetter("A", -1)).toBe("Z");
     });
+
+    test("Should handle offsets larger than one full alphabet rotation", () => {
+      expect(applyOffsetToLetter("A", 100)).toBe("W");
+      expect(applyOffsetToLetter("A", -100)).toBe("E");
+    });
   });
 
   describe("getLetterFromIndex", () => {
