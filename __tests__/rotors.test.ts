@@ -246,15 +246,22 @@ describe("Rotors", () => {
       const logger = new Logger(false);
       const rotors = new Rotors(logger);
 
+      // Canonical double-step sequence from Enigma rotor details:
+      //   ADU -> ADV -> AEW -> BFX
+      // (left rotor I, middle rotor II, right rotor III)
       rotors.configure([
         { offset: "A", position: "A", type: "I" },
         { offset: "A", position: "D", type: "II" },
         { offset: "A", position: "U", type: "III" }
       ]);
 
-      rotors.scramble("A", true);
-      rotors.scramble("A", true);
+      // ADV: right rotor steps normally.
+      expect(rotors.scramble("A", true)).toBe("O");
+      // AEW: right rotor steps from V (its notch), advancing the middle rotor.
       expect(rotors.scramble("A", true)).toBe("J");
+      // BFX: middle rotor is on its E notch, so it steps again and also steps
+      // the left rotor (the double step). This used to fail.
+      expect(rotors.scramble("A", true)).toBe("A");
     });
   });
 });

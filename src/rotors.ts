@@ -168,34 +168,34 @@ export class Rotors implements RotorsInterface {
     );
 
     if (rightToLeft) {
-      // During right-to-left flow, the rotors are stepped before each letter is encrypted
-      let midStepped = false;
+      // During right-to-left flow, the rotors are stepped before each letter is encrypted.
+      //
+      // Standard Enigma stepping:
+      // - The right rotor always steps.
+      // - If the middle rotor is at its notch, it steps and also steps the left rotor
+      //   (this is the cause of the "double stepping" anomaly).
+      // - Otherwise, if the right rotor is at its notch, the middle rotor steps.
+      // - The middle rotor never steps twice during the same key press.
+      //
+      // The `turnover` value is the letter *after* the notch, so a rotor is at its notch
+      // when applying an offset of 1 to its current position yields a turnover letter.
+      const middleAtNotch = middleRotor.turnover.includes(
+        applyOffsetToLetter(middleRotor.position, 1)
+      );
+      const rightAtNotch = rightRotor.turnover.includes(
+        applyOffsetToLetter(rightRotor.position, 1)
+      );
 
-      // Always rotate the rightmost rotor
-      rightRotor.step();
-
-      // Check for turnover of the rightmost rotor
-      if (rightRotor.turnover.includes(rightRotor.position)) {
+      if (middleAtNotch) {
+        this._logger.info(`[Rotor ${middleRotor.type}] turnover position`);
+        middleRotor.step();
+        leftRotor.step();
+      } else if (rightAtNotch) {
         this._logger.info(`[Rotor ${rightRotor.type}] turnover position`);
         middleRotor.step();
-        midStepped = true;
       }
 
-      // Check for turnover of the middle rotor
-      if (middleRotor.turnover.includes(applyOffsetToLetter(middleRotor.position, 1))) {
-        if (middleRotor.stepCount % 26 === 0) {
-          this._logger.info(`[Rotor ${middleRotor.type}] turnover position`);
-          middleRotor.step();
-          leftRotor.step();
-        } else if (!midStepped) {
-          // Check for double stepping of the middle rotor
-          leftRotor.step();
-
-          if (leftRotor.turnover.includes(leftRotor.position)) {
-            middleRotor.step();
-          }
-        }
-      }
+      rightRotor.step();
 
       outputLetter = rightRotor.scramble(outputLetter, rightToLeft);
       outputLetter = middleRotor.scramble(outputLetter, rightToLeft);

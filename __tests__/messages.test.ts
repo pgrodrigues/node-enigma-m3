@@ -38,6 +38,25 @@ describe("Messages", () => {
     expect(enigma.cypher(input)).toBe(output);
   });
 
+  test("Should correctly cypher a message across the canonical double-step sequence (ADU, ADV, AEW, BFX)", () => {
+    const enigma = new Enigma();
+    const input = "AAA";
+    const output = "EQI";
+    const settings = {
+      plugboard: [],
+      reflector: "B",
+      rotors: [
+        { offset: "A", position: "A", type: "I" },
+        { offset: "A", position: "D", type: "II" },
+        { offset: "A", position: "U", type: "III" }
+      ]
+    };
+
+    enigma.configure(settings);
+
+    expect(enigma.cypher(input)).toBe(output);
+  });
+
   describe("Original messages", () => {
     test("Should correctly decypher message from 'Enigma Instruction Manual, 1930'", () => {
       const enigma = new Enigma();
