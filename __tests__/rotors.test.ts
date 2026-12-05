@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, test, vi } from "vitest";
-import { Logger } from "../src/logger";
+import { SilentLogger } from "../src/logger";
 import { Rotors } from "../src/rotors";
 
 vi.mock("../src/logger");
@@ -15,14 +15,14 @@ describe("Rotors", () => {
 
   describe("configure", () => {
     test("Should throw an error when configuring the rotors without settings", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       expect(() => rotors.configure(undefined)).toThrow(new Error("Rotors settings are missing"));
     });
 
     test("Should throw an error when configuring the rotors with a non-array value", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       // @ts-expect-error Intentional usage of a different type
@@ -30,7 +30,7 @@ describe("Rotors", () => {
     });
 
     test("Should throw an error when configuring the rotors with an array with invalid length", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       expect(() =>
@@ -46,7 +46,7 @@ describe("Rotors", () => {
     });
 
     test("Should throw an error when configuring a rotor without a ring offset", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       expect(() =>
@@ -64,7 +64,7 @@ describe("Rotors", () => {
     });
 
     test("Should throw an error when configuring a rotor without position", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       expect(() =>
@@ -82,7 +82,7 @@ describe("Rotors", () => {
     });
 
     test("Should throw an error when configuring a rotor without type", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       expect(() =>
@@ -100,7 +100,7 @@ describe("Rotors", () => {
     });
 
     test("Should throw an error when configuring a rotor of an invalid type", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
       const invalidType = "X";
 
@@ -114,7 +114,7 @@ describe("Rotors", () => {
     });
 
     test("Should throw an error when configuring a rotor of the same type of an already configured rotor", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
       const existingType = "II";
 
@@ -128,7 +128,7 @@ describe("Rotors", () => {
     });
 
     test("Should throw an error when configuring the position of a rotor with an invalid letter", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       expect(() =>
@@ -141,7 +141,7 @@ describe("Rotors", () => {
     });
 
     test("Should throw an error when configuring the position of a rotor with an invalid letter index", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       expect(() =>
@@ -154,7 +154,7 @@ describe("Rotors", () => {
     });
 
     test("Should throw an error when configuring the ring offset of a rotor with an invalid letter", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       expect(() =>
@@ -167,7 +167,7 @@ describe("Rotors", () => {
     });
 
     test("Should throw an error when configuring the ring offset of a rotor with an invalid letter index", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       expect(() =>
@@ -180,7 +180,7 @@ describe("Rotors", () => {
     });
 
     test("Should not throw an error when configuring the rotors with valid types and ring offset and position as letters", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       expect(() =>
@@ -193,7 +193,7 @@ describe("Rotors", () => {
     });
 
     test("Should not throw an error when configuring the rotors with valid types and ring offset and position as letter indexes", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       expect(() =>
@@ -208,7 +208,7 @@ describe("Rotors", () => {
 
   describe("scramble", () => {
     test("Should throw an error when trying to scramble without setting the rotors", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       expect(() => rotors.scramble("A", true)).toThrow(
@@ -217,7 +217,7 @@ describe("Rotors", () => {
     });
 
     test("Should perform the scrambling of a letter from right to left", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       rotors.configure([
@@ -230,7 +230,7 @@ describe("Rotors", () => {
     });
 
     test("Should perform the scrambling of a letter from left to right", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       rotors.configure([
@@ -243,7 +243,7 @@ describe("Rotors", () => {
     });
 
     test("Should cover double stepping and leftmost rotor turnover logic", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotors = new Rotors(logger);
 
       // Canonical double-step sequence from Enigma rotor details:

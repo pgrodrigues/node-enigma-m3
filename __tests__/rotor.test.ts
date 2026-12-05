@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, test, vi } from "vitest";
-import { Logger } from "../src/logger";
+import { SilentLogger } from "../src/logger";
 import { Rotor } from "../src/rotor";
 
 vi.mock("../src/logger");
@@ -15,7 +15,7 @@ describe("Rotor", () => {
 
   describe("constructor and getters", () => {
     test("Should set the initial values using the constructor and getters should work correctly", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotor = new Rotor("A", "A", "EKMFLGDQVZNTOWYHXUSPAIBRCJ", ["Q"], "I", logger);
 
       expect(rotor.position).toBe("A");
@@ -27,14 +27,14 @@ describe("Rotor", () => {
 
   describe("scramble", () => {
     test("Should perform the scrambling of a letter from right to left", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotor = new Rotor("A", "A", "EKMFLGDQVZNTOWYHXUSPAIBRCJ", ["Q"], "I", logger);
 
       expect(rotor.scramble("A", true)).toBe("E");
     });
 
     test("Should perform the scrambling from left to right", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotor = new Rotor("A", "A", "EKMFLGDQVZNTOWYHXUSPAIBRCJ", ["Q"], "I", logger);
 
       expect(rotor.scramble("A", false)).toBe("U");
@@ -43,7 +43,7 @@ describe("Rotor", () => {
 
   describe("step", () => {
     test("Should perform the stepping of the rotor", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const rotor = new Rotor("A", "A", "EKMFLGDQVZNTOWYHXUSPAIBRCJ", ["Q"], "I", logger);
 
       rotor.step();

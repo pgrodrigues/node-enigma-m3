@@ -1,25 +1,15 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { Logger } from "../src/logger";
+import { ConsoleLogger, SilentLogger } from "../src/logger";
 
-describe("Logger", () => {
+describe("ConsoleLogger", () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
   describe("error", () => {
-    test("Should not log error messages when logging is disabled", () => {
+    test("Should log error messages", () => {
       const logSpy = vi.spyOn(console, "error");
-      const logger = new Logger(false);
-      const message = "Test message";
-
-      logger.error(message);
-
-      expect(logSpy).not.toHaveBeenCalled();
-    });
-
-    test("Should log error messages when logging is enabled", () => {
-      const logSpy = vi.spyOn(console, "error");
-      const logger = new Logger(true);
+      const logger = new ConsoleLogger();
       const message = "Test message";
 
       logger.error(message);
@@ -29,24 +19,44 @@ describe("Logger", () => {
   });
 
   describe("info", () => {
-    test("Should not log info messages when logging is disabled", () => {
+    test("Should log info messages", () => {
       const logSpy = vi.spyOn(console, "info");
-      const logger = new Logger(false);
-      const message = "Test message";
-
-      logger.info(message);
-
-      expect(logSpy).not.toHaveBeenCalled();
-    });
-
-    test("Should log info messages when logging is enabled", () => {
-      const logSpy = vi.spyOn(console, "info");
-      const logger = new Logger(true);
+      const logger = new ConsoleLogger();
       const message = "Test message";
 
       logger.info(message);
 
       expect(logSpy).toHaveBeenCalledWith(message);
+    });
+  });
+});
+
+describe("SilentLogger", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  describe("error", () => {
+    test("Should not log error messages", () => {
+      const logSpy = vi.spyOn(console, "error");
+      const logger = new SilentLogger();
+      const message = "Test message";
+
+      logger.error(message);
+
+      expect(logSpy).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("info", () => {
+    test("Should not log info messages", () => {
+      const logSpy = vi.spyOn(console, "info");
+      const logger = new SilentLogger();
+      const message = "Test message";
+
+      logger.info(message);
+
+      expect(logSpy).not.toHaveBeenCalled();
     });
   });
 });

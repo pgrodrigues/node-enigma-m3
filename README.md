@@ -49,7 +49,7 @@ Import Enigma class:
 ```ts
 import { Enigma, SettingsInterface } from "node-enigma-m3";
 
-const enigma = new Enigma(false); // Instantiate with true to enable logging
+const enigma = new Enigma();
 const message = "MY MESSAGE";
 const settings: SettingsInterface = {
   plugboard: ["AB", "CD", "EF", "GH", "IJ", "KL", "MN", "OP", "QR", "ST"], // Plugboard pairs
@@ -69,6 +69,18 @@ const encodedMessage = enigma.cypher(message);
 
 console.log(`Encoded message: ${encodedMessage}`); // Encoded message: LD KLKXPWP
 ```
+
+### Logging
+
+Logging is disabled by default. To log every letter permutation to the console, inject a `ConsoleLogger`:
+
+```ts
+import { ConsoleLogger, Enigma } from "node-enigma-m3";
+
+const enigma = new Enigma({ logger: new ConsoleLogger() });
+```
+
+Any object implementing `LoggerInterface` can also be provided as a custom logger.
 
 ## Development
 

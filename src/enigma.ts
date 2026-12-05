@@ -1,7 +1,9 @@
-import { Logger, type LoggerInterface } from "./logger";
+import { type LoggerInterface, SilentLogger } from "./logger";
 import { Plugboard, type PlugboardInterface } from "./plugboard";
 import { Reflector, type ReflectorInterface } from "./reflector";
 import { type RotorSettingsInterface, Rotors, type RotorsInterface } from "./rotors";
+
+export { ConsoleLogger, type LoggerInterface, SilentLogger } from "./logger";
 
 /**
  * Interface for Enigma machine settings, including plugboard, reflector and rotor configurations.
@@ -11,6 +13,14 @@ export interface SettingsInterface {
   plugboard: string[];
   reflector: string;
   rotors: RotorSettingsInterface[];
+}
+
+/**
+ * Interface for the options used to create an Enigma machine.
+ * @interface
+ */
+export interface EnigmaOptionsInterface {
+  logger?: LoggerInterface;
 }
 
 /**
@@ -38,10 +48,10 @@ export class Enigma implements EnigmaInterface {
   /**
    * Creates a new Enigma instance.
    *
-   * @param {boolean} [shouldLog=false] - Determines if the logger should log messages.
+   * @param {EnigmaOptionsInterface} [options={}] - The options used to create the Enigma machine.
    */
-  constructor(shouldLog = false) {
-    this._logger = new Logger(shouldLog);
+  constructor({ logger = new SilentLogger() }: EnigmaOptionsInterface = {}) {
+    this._logger = logger;
     this._plugboard = new Plugboard(this._logger);
     this._reflector = new Reflector(this._logger);
     this._rotors = new Rotors(this._logger);

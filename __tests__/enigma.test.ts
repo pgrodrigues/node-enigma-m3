@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { Enigma } from "../src/enigma";
-import { Logger } from "../src/logger";
+import { ConsoleLogger, SilentLogger } from "../src/logger";
 import { Plugboard } from "../src/plugboard";
 import { Reflector } from "../src/reflector";
 import { Rotors } from "../src/rotors";
@@ -24,10 +24,21 @@ describe("Enigma", () => {
       const enigma = new Enigma();
 
       expect(enigma).toBeDefined();
-      expect(Logger).toHaveBeenCalledTimes(1);
+      expect(SilentLogger).toHaveBeenCalledTimes(1);
       expect(Plugboard).toHaveBeenCalledTimes(1);
       expect(Reflector).toHaveBeenCalledTimes(1);
       expect(Rotors).toHaveBeenCalledTimes(1);
+    });
+
+    test("Should use the provided logger for the plugboard, reflector and rotors", () => {
+      const logger = new ConsoleLogger();
+      const enigma = new Enigma({ logger });
+
+      expect(enigma).toBeDefined();
+      expect(SilentLogger).not.toHaveBeenCalled();
+      expect(Plugboard).toHaveBeenCalledWith(logger);
+      expect(Reflector).toHaveBeenCalledWith(logger);
+      expect(Rotors).toHaveBeenCalledWith(logger);
     });
 
     test("Should configure the plugboard, reflector and rotors during configuration stage", () => {

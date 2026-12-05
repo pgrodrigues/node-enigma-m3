@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, test, vi } from "vitest";
-import { Logger } from "../src/logger";
+import { SilentLogger } from "../src/logger";
 import { Plugboard } from "../src/plugboard";
 
 vi.mock("../src/logger");
@@ -15,7 +15,7 @@ describe("Plugboard", () => {
 
   describe("configure", () => {
     test("Should throw an error when configuring the plugboard without settings", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const plugboard = new Plugboard(logger);
 
       expect(() => plugboard.configure(undefined)).toThrow(
@@ -24,7 +24,7 @@ describe("Plugboard", () => {
     });
 
     test("Should throw an error when configuring the plugboard with a non-array value", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const plugboard = new Plugboard(logger);
 
       // @ts-expect-error Intentional usage of a different type
@@ -34,7 +34,7 @@ describe("Plugboard", () => {
     });
 
     test("Should throw an error when configuring the plugboard with invalid pairs", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const plugboard = new Plugboard(logger);
 
       expect(() => plugboard.configure(["AB", "C"])).toThrow(
@@ -43,7 +43,7 @@ describe("Plugboard", () => {
     });
 
     test("Should throw an error when configuring the plugboard with duplicate letters", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const plugboard = new Plugboard(logger);
 
       expect(() => plugboard.configure(["AB", "AC"])).toThrow(
@@ -52,14 +52,14 @@ describe("Plugboard", () => {
     });
 
     test("Should not throw an error when configuring the plugboard without pairs", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const plugboard = new Plugboard(logger);
 
       expect(() => plugboard.configure([])).not.toThrow();
     });
 
     test("Should not throw an error when configuring the plugboard with valid pairs", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const plugboard = new Plugboard(logger);
 
       expect(() => plugboard.configure(["AB", "CD"])).not.toThrow();
@@ -68,7 +68,7 @@ describe("Plugboard", () => {
 
   describe("scramble", () => {
     test("Should return the same letter when configured without pairs", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const plugboard = new Plugboard(logger);
 
       plugboard.configure([]);
@@ -77,7 +77,7 @@ describe("Plugboard", () => {
     });
 
     test("Should return the second letter of the pair for a given first letter", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const plugboard = new Plugboard(logger);
 
       plugboard.configure(["AB", "CD"]);
@@ -86,7 +86,7 @@ describe("Plugboard", () => {
     });
 
     test("Should return the first letter of the pair for a given second letter", () => {
-      const logger = new Logger(false);
+      const logger = new SilentLogger();
       const plugboard = new Plugboard(logger);
 
       plugboard.configure(["AB", "CD"]);
