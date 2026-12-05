@@ -6,7 +6,7 @@ export default defineConfig({
     coverage: {
       enabled: true,
       include: ["src/**/*.ts"],
-      provider: "v8",
+      provider: "v8"
     }
   }
 });
