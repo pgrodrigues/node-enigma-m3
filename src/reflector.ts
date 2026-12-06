@@ -25,24 +25,12 @@ export interface ReflectorInterface {
 export class Reflector implements ReflectorInterface {
   private readonly AVAILABLE_REFLECTORS: AvailableReflector[] = [
     {
-      pairs: ["AE", "BJ", "CM", "DZ", "FL", "GY", "HX", "IV", "KW", "NR", "OQ", "PU", "ST"],
-      type: "A"
-    },
-    {
       pairs: ["AY", "BR", "CU", "DH", "EQ", "FS", "GL", "IP", "JX", "KN", "MO", "TZ", "VW"],
       type: "B"
     },
     {
       pairs: ["AF", "BV", "CP", "DJ", "EI", "GO", "HY", "KR", "LZ", "MX", "NW", "TQ", "SU"],
       type: "C"
-    },
-    {
-      pairs: ["AE", "BN", "CK", "DQ", "FU", "GY", "HW", "IJ", "LO", "MP", "RX", "SZ", "TV"],
-      type: "B Thin"
-    },
-    {
-      pairs: ["AR", "BD", "CO", "EJ", "FN", "GT", "HK", "IV", "LM", "PW", "QZ", "SX", "UY"],
-      type: "C Thin"
     }
   ];
 

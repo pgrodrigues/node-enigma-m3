@@ -13,7 +13,7 @@ Key features:
 
 The Enigma M3 was a remarkable electro-mechanical cypher machine used by the German Navy (Kriegsmarine). This device, part of a series designed by the German engineer Arthur Scherbius in the early 20th century, had a pivotal role in the encryption and decryption of military communications, safeguarding the secrecy of critical information during World War II.
 
-The Enigma M3 posed a formidable challenge to Allied codebreakers. A significant breakthrough occurred in Poland through the reverse engineering of this machine, followed by tireless decryption efforts, most notably at Bletchley Park in the United Kingdom. These endeavors played a vital role in Allied intelligence during the war by providing invaluable insights into German military strategies and communications.
+The Enigma M3 posed a formidable challenge to Allied codebreakers. A significant breakthrough occurred in Poland through the reverse engineering of the German military Enigma (the Enigma I), followed by tireless decryption efforts, most notably at Bletchley Park in the United Kingdom. These endeavors played a vital role in Allied intelligence during the war by providing invaluable insights into German military strategies and communications.
 
 While the successful deciphering of the Enigma code marked a momentous achievement, the Enigma M3, with its intricate design and advanced encryption capabilities, continues to stand as an enduring symbol of wartime cryptography. It epitomizes the enduring battle of wits between those who create codes and those who seek to break them, illustrating the enduring legacy of this extraordinary era in the history of encryption. [1]
 
@@ -53,7 +53,7 @@ const enigma = new Enigma();
 const message = "MY MESSAGE";
 const settings: SettingsInterface = {
   plugboard: ["AB", "CD", "EF", "GH", "IJ", "KL", "MN", "OP", "QR", "ST"], // Plugboard pairs
-  reflector: "B", // Reflector types: "A", "B", "C", "B Thin", "C Thin"
+  reflector: "B", // Reflector types: "B", "C"
   rotors: [
     // Rotors are defined from left to right
     // Offset and Position: "A" to "Z" or 1 to 26
@@ -69,6 +69,8 @@ const encodedMessage = enigma.cypher(message);
 
 console.log(`Encoded message: ${encodedMessage}`); // Encoded message: LD KLKXPWP
 ```
+
+> **Note:** The real Enigma M3 had no space key; operators omitted spaces or replaced them with `X`. This simulator preserves spaces between words (and accepts lowercase input) to make messages easier to read and test.
 
 ### Logging
 
@@ -125,38 +127,6 @@ npm run test:watch
 ```
 
 Besides unit tests, original cyphered messages from that period [3] were also included in `__tests__/messages.test.ts`.
-
-### Enigma Instruction Manual, 1930
-
-This message is taken from a German army instruction manual for the Enigma I (interoperable with the later navy machine, Enigma M3).
-
-Encrypted message:
-
-`GCDSE AHUGW TQGRK VLFGX UCALX VYMIG MMNMF DXTGN VHVRM MEVOU YFZSL RHDRR XFJWC FHUHM UNZEF RDISI KBGPM YVXUZ`
-
-Decrypted message:
-
-`FEIND LIQEI NFANT ERIEK OLONN EBEOB AQTET XANFA NGSUE DAUSG ANGBA ERWAL DEXEN DEDRE IKMOS TWAER TSNEU STADT`
-
-Readable format:
-
-_(German)_ `Feindliche Infanterie Kolonne beobachtet. Anfang Südausgang Bärwalde. Ende 3km ostwärts Neustadt.`
-
-_(English)_ `Enemy infantry column was observed. Beginning [at] southern exit [of] Baerwalde. Ending 3km east of Neustadt.`
-
-Settings:
-
-```json
-{
-  "plugboard": ["AM", "FI", "NV", "PS", "TU", "WZ"],
-  "reflector": "A",
-  "rotors": [
-    { "offset": "X", "position": "A", "type": "II" },
-    { "offset": "M", "position": "B", "type": "I" },
-    { "offset": "V", "position": "L", "type": "III" }
-  ]
-}
-```
 
 ### Operation Barbarossa, 1941 (part 1)
 

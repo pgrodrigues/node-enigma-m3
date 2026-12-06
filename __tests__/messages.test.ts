@@ -59,27 +59,6 @@ describe("Messages", () => {
   });
 
   describe("Original messages", () => {
-    test("Should correctly decypher message from 'Enigma Instruction Manual, 1930'", () => {
-      const enigma = new Enigma();
-      const input =
-        "GCDSE AHUGW TQGRK VLFGX UCALX VYMIG MMNMF DXTGN VHVRM MEVOU YFZSL RHDRR XFJWC FHUHM UNZEF RDISI KBGPM YVXUZ";
-      const output =
-        "FEIND LIQEI NFANT ERIEK OLONN EBEOB AQTET XANFA NGSUE DAUSG ANGBA ERWAL DEXEN DEDRE IKMOS TWAER TSNEU STADT";
-      const settings = {
-        plugboard: ["AM", "FI", "NV", "PS", "TU", "WZ"],
-        reflector: "A",
-        rotors: [
-          { offset: "X", position: "A", type: "II" },
-          { offset: "M", position: "B", type: "I" },
-          { offset: "V", position: "L", type: "III" }
-        ]
-      };
-
-      enigma.configure(settings);
-
-      expect(enigma.cypher(input)).toBe(output);
-    });
-
     test("Should correctly decypher message from 'Operation Barbarossa, 1941 (part 1)'", () => {
       const enigma = new Enigma();
       const input =
