@@ -70,7 +70,19 @@ const encodedMessage = enigma.cypher(message);
 console.log(`Encoded message: ${encodedMessage}`); // Encoded message: LD KLKXPWP
 ```
 
+A ready-to-use version of these settings is available in [`examples/settings.json`](./examples/settings.json).
+
 > **Note:** The real Enigma M3 had no space key; operators omitted spaces or replaced them with `X`. This simulator preserves spaces between words (and accepts lowercase input) to make messages easier to read and test.
+
+### Browser usage
+
+The runtime has no Node-specific dependencies and ships as standard ES modules, so it also works in browsers. With a bundler (Vite, webpack, Rollup, esbuild, Parcel), import it by package name as usual:
+
+```ts
+import { Enigma } from "node-enigma-m3";
+```
+
+For native ES modules without a bundler, import the built file directly (e.g. `./dist/enigma.js`), or point the package name at it with an import map. No UMD/CDN script build is provided; use a bundler if you need one.
 
 ### Logging
 
