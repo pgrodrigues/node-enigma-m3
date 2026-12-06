@@ -1,6 +1,6 @@
-import type { LoggerInterface } from "./logger";
-import { Rotor, type RotorInterface } from "./rotor";
-import { getLetterFromIndex } from "./utils";
+import type { LoggerInterface } from "./logger.js";
+import { Rotor, type RotorInterface } from "./rotor.js";
+import { getLetterFromIndex } from "./utils.js";
 
 /**
  * Interface representing the default properties of a rotor for the Enigma machine.

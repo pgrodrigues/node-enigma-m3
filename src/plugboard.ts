@@ -1,4 +1,4 @@
-import type { LoggerInterface } from "./logger";
+import type { LoggerInterface } from "./logger.js";
 
 /**
  * Interface for a plugboard that can configure pairs of letters and scramble input letters.

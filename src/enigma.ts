@@ -1,9 +1,9 @@
-import { type LoggerInterface, SilentLogger } from "./logger";
-import { Plugboard, type PlugboardInterface } from "./plugboard";
-import { Reflector, type ReflectorInterface } from "./reflector";
-import { type RotorSettingsInterface, Rotors, type RotorsInterface } from "./rotors";
+import { type LoggerInterface, SilentLogger } from "./logger.js";
+import { Plugboard, type PlugboardInterface } from "./plugboard.js";
+import { Reflector, type ReflectorInterface } from "./reflector.js";
+import { type RotorSettingsInterface, Rotors, type RotorsInterface } from "./rotors.js";
 
-export { ConsoleLogger, type LoggerInterface, SilentLogger } from "./logger";
+export { ConsoleLogger, type LoggerInterface, SilentLogger } from "./logger.js";
 
 /**
  * Interface for Enigma machine settings, including plugboard, reflector and rotor configurations.

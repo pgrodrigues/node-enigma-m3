@@ -1,4 +1,4 @@
-import type { LoggerInterface } from "./logger";
+import type { LoggerInterface } from "./logger.js";
 
 /**
  * Interface representing the configuration of a reflector for the Enigma machine.

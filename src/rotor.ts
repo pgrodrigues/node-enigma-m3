@@ -1,5 +1,5 @@
-import type { LoggerInterface } from "./logger";
-import { applyOffsetToLetter, getLetterFromIndex, getLetterIndex } from "./utils";
+import type { LoggerInterface } from "./logger.js";
+import { applyOffsetToLetter, getLetterFromIndex, getLetterIndex } from "./utils.js";
 
 /**
  * Interface for a rotor, representing its properties and methods.
